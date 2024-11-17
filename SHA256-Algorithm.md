@@ -21,7 +21,69 @@ Right shift operation shifts data to the right by n bits
 **data >> n**
 
 ## XOR
+Exclusive or performs logic operation defined in the table below (detailed for 1-bit only)
+|A|B| A XOR B|
+|--------|--------|--------|
+|1|0|1|
+|1|1|0|
+|0|0|0|
+|0|1|1|
+
+# Constants
+
+Two sets of constant constructed from prime number roots are used. For embedded applications, the best practice is to hard code these constants. Array of 64 prime numbers can be easily obtained with the **_get_prime()_** function from sha256 library.
+
+
+## H constants
+Array of 8 elements H[8] cointains first 32-bits of a fractional part of square roots of first 8 prime numbers
+
+## K constants 
+Array of 64 elements K[64] cointains first 32-bits of a fractional part of cube roots of first 64 prime numbers
 
 # Implementation
 
-Firstly, message schedule array **W[64]** of unsigned 32 bit integers is created. The first 16 elements of the array are filled with the message to hash (512-bit/(4*8-bit) = 16)
+Firstly, message schedule array **W[64]** of unsigned 32 bit integers is created. The first 16 elements of the array are filled with the message to hash (512-bit/(32-bit) = 16).
+
+To compute remaining element of array **W**, namely **W[16..63]**, two helper variables **s0** and **s1** are implemented as
+
+**s0 = (W[i] rightrotate 7) XOR (W[i] rightrotate 18) XOR (W[i] rightshift 3)**
+
+**s1 = (W[i+14] rightrotate 17) XOR (W[i+14] rightrotate 19) XOR (W[i+14] rightshift 10)**,
+
+where **i** ranges from 0 to 48.
+
+Algorithm then compute remaining elements in 48 steps as
+
+**W[i+16] = W[i] + s0 + W[i+9] + s1**,
+where **i** ranges from 0 to 48.
+
+Eight working variables **a**,**b**,**c**,**d**,**e**,**f**,**g**,**h** are introduce and initialized to a constant **H**
+
+
+```
+a = H[0]
+b = H[1]
+c = H[2]
+d = H[3]
+e = H[4]
+f = H[5]
+g = H[6]
+h = H[7] 
+```
+
+Aditional 4 functions are introduced for future calculations
+
+**E0 = (W[i] rightrotate 2) XOR (W[i] rightrotate 13) XOR (W[i] rightrotate 22)**
+
+**E1 = (W[i] rightrotate 6) XOR (W[i] rightrotate 11) XOR (W[i] rightrotate 25)**
+
+**Majority = (a AND b) XOR (a AND c) XOR (b AND c)**
+
+**Choice = (e AND f) XOR ((NOT e) AND g)**
+
+**Temp1 = h + E1 + Choice + K[i] + W[i]**
+
+**Temp2 = E0 + Majority**
+
+Variables **a** to **h** are updated based on following schem
+1.  
