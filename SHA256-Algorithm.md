@@ -85,5 +85,5 @@ Aditional 4 functions are introduced for future calculations
 
 **Temp2 = E0 + Majority**
 
-Variables **a** to **h** are updated based on following schem
-1.  
+Variables **a** to **h** are updated based on following scheme
+![](https://github.com/sima997/BitcoinMiner/blob/sha256-c-dev/Doc/img/WorkingVariableUpdateFlowChart.svg)
