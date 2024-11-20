@@ -107,3 +107,9 @@ H[7] = H[7] + h
 ```
 
 Once original message requires more than one block, whole process is repeated.
+
+### Final output
+The final output of sha256 hashing algorithm is 256-bit long number constructed as
+```
+Hash = {H[0],H[1],H[2],H[3],H[4],H[5],H[6],H[7]}
+```
