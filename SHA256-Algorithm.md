@@ -52,6 +52,8 @@ To compute remaining element of array **W**, namely **W[16..63]**, two helper va
 
 where **i** ranges from 0 to 48.
 
+![](https://github.com/sima997/BitcoinMiner/blob/sha256-c-dev/Doc/img/s0_and_s1.svg)
+
 Algorithm then compute remaining elements in 48 steps as
 
 **W[i+16] = W[i] + s0 + W[i+9] + s1**,
@@ -77,6 +79,8 @@ Aditional 4 functions are introduced for future calculations
 
 **E1 = (W[i] rightrotate 6) XOR (W[i] rightrotate 11) XOR (W[i] rightrotate 25)**
 
+![](https://github.com/sima997/BitcoinMiner/blob/sha256-c-dev/Doc/img/E0_and_E1.svg)
+
 **Majority = (a AND b) XOR (a AND c) XOR (b AND c)**
 
 **Choice = (e AND f) XOR ((NOT e) AND g)**
@@ -86,4 +90,6 @@ Aditional 4 functions are introduced for future calculations
 **Temp2 = E0 + Majority**
 
 Variables **a** to **h** are updated based on following scheme
+
+
 ![](https://github.com/sima997/BitcoinMiner/blob/sha256-c-dev/Doc/img/WorkingVariableUpdateFlowChart.svg)
