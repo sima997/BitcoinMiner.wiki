@@ -93,3 +93,17 @@ Variables **a** to **h** are updated based on following scheme
 
 
 ![](https://github.com/sima997/BitcoinMiner/blob/sha256-c-dev/Doc/img/WorkingVariableUpdateFlowChart.svg)
+
+After 64 steps, hash array is updated as follows
+```
+H[0] = H[0] + a
+H[1] = H[1] + b
+H[2] = H[2] + c
+H[3] = H[3] + d
+H[4] = H[4] + e
+H[5] = H[5] + f
+H[6] = H[6] + g
+H[7] = H[7] + h
+```
+
+Once original message requires more than one block, whole process is repeated.
